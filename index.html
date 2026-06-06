@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Crazy House Ultimate Cinematic</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:black;
+overflow-x:hidden;
+font-family:'Press Start 2P',cursive;
+color:white;
+}
+
+/* =========================
+SCANLINES
+========================= */
+
+body::after{
+content:'';
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:999;
+
+background:
+repeating-linear-gradient(
+to bottom,
+rgba(255,255,255,.02),
+rgba(255,255,255,.02) 2px,
+transparent 2px,
+transparent 4px
+);
+}
+
+/* =========================
+INTRO
+========================= */
+
+.intro{
+position:relative;
+width:100%;
+height:100vh;
+overflow:hidden;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:black;
+}
+
+/* =========================
+SPACE
+========================= */
+
+.space{
+position:absolute;
+inset:0;
+overflow:hidden;
+z-index:0;
+
+background:
+radial-gradient(circle at center,
+rgba(0,120,255,.12),
+transparent 40%),
+black;
+}
+
+/* =========================
+STARS
+========================= */
+
+.space .star{
+position:absolute;
+background:white;
+border-radius:50%;
+animation:twinkle linear infinite;
+}
+
+@keyframes twinkle{
+
+0%{
+opacity:.2;
+transform:scale(.5);
+}
+
+100%{
+opacity:1;
+transform:scale(1.6);
+}
+
+}
+
+/* =========================
+METEORS
+========================= */
+
+.meteors{
+position:absolute;
+inset:0;
+overflow:hidden;
+pointer-events:none;
+z-index:1;
+}
+
+.meteor{
+position:absolute;
+width:3px;
+height:3px;
+
+background:white;
+border-radius:50%;
+
+box-shadow:
+0 0 10px white,
+0 0 20px #00e5ff,
+0 0 40px #ff00ff;
+}
+
+.meteor::before{
+content:'';
+
+position:absolute;
+
+width:220px;
+height:2px;
+
+right:0;
+top:0;
+
+background:
+linear-gradient(
+90deg,
+white,
+#00e5ff,
+transparent
+);
+
+transform:
+translateX(-100%);
+}
+
+@keyframes meteorFly{
+
+0%{
+transform:
+translate(0,0)
+scale(.5);
+
+opacity:0;
+}
+
+10%{
+opacity:1;
+}
+
+100%{
+transform:
+translate(-1200px,500px)
+scale(1.2);
+
+opacity:0;
+}
+
+}
+
+/* =========================
+ASTEROIDS
+========================= */
+
+.asteroids{
+position:absolute;
+inset:0;
+pointer-events:none;
+z-index:1;
+}
+
+.asteroid{
+position:absolute;
+
+background:
+radial-gradient(circle at 30% 30%,
+#888,
+#444 40%,
+#111 80%);
+
+border-radius:40% 60% 55% 45%;
+
+box-shadow:
+inset -10px -10px 20px rgba(0,0,0,.6),
+0 0 20px rgba(255,255,255,.08);
+
+opacity:.6;
+}
+
+.a1{
+width:80px;
+height:70px;
+top:10%;
+left:8%;
+
+animation:
+floatRock 14s infinite alternate ease-in-out;
+}
+
+.a2{
+width:130px;
+height:120px;
+bottom:10%;
+right:5%;
+
+animation:
+floatRock 18s infinite alternate ease-in-out;
+}
+
+.a3{
+width:60px;
+height:55px;
+top:60%;
+left:15%;
+
+animation:
+floatRock 10s infinite alternate ease-in-out;
+}
+
+.a4{
+width:100px;
+height:90px;
+top:20%;
+right:18%;
+
+animation:
+floatRock 15s infinite alternate ease-in-out;
+}
+
+@keyframes floatRock{
+
+from{
+transform:
+translateY(0px)
+rotate(0deg);
+}
+
+to{
+transform:
+translateY(-25px)
+rotate(10deg);
+}
+
+}
+
+/* =========================
+BACKGROUND
+========================= */
+
+.bgImage{
+position:absolute;
+inset:0;
+
+background:
+url('a_dramatic_sci_fi_space_scene_with_a_dark_starry_b.png')
+center center/cover no-repeat;
+
+opacity:0;
+
+transform:
+scale(1.1);
+
+transition:2.5s;
+
+z-index:0;
+
+filter:
+brightness(.9)
+contrast(1.1)
+saturate(1.2);
+}
+
+.bgImage.show{
+
+opacity:.85;
+
+transform:
+scale(1);
+
+}
+
+/* =========================
+FLASH
+========================= */
+
+.flash{
+position:absolute;
+inset:0;
+
+background:white;
+
+opacity:0;
+
+pointer-events:none;
+
+z-index:80;
+}
+
+.flash.active{
+animation:flashAnim .4s;
+}
+
+@keyframes flashAnim{
+
+0%{
+opacity:0;
+}
+
+40%{
+opacity:.8;
+}
+
+100%{
+opacity:0;
+}
+
+}
+
+/* =========================
+IMPACT
+========================= */
+
+.impact{
+position:absolute;
+
+left:50%;
+top:50%;
+
+transform:
+translate(-50%,-50%);
+
+width:100px;
+height:100px;
+
+border-radius:50%;
+
+background:
+radial-gradient(circle,
+white,
+#00e5ff,
+#ff00ff,
+transparent);
+
+filter:blur(12px);
+
+opacity:0;
+
+z-index:50;
+}
+
+.impact.active{
+animation:impactWave .8s ease-out;
+}
+
+@keyframes impactWave{
+
+0%{
+opacity:1;
+
+transform:
+translate(-50%,-50%)
+scale(.2);
+}
+
+100%{
+opacity:0;
+
+transform:
+translate(-50%,-50%)
+scale(18);
+}
+
+}
+/* =========================
+LIGHTNING
+========================= */
+
+.lightning{
+position:absolute;
+
+left:50%;
+top:-300px;
+
+transform:translateX(-50%);
+
+width:10px;
+height:0px;
+
+background:
+linear-gradient(
+to bottom,
+white,
+#00e5ff,
+#ff00ff,
+transparent
+);
+
+box-shadow:
+0 0 20px white,
+0 0 40px #00e5ff,
+0 0 80px #ff00ff;
+
+opacity:0;
+
+z-index:70;
+}
+
+.lightning.active{
+
+animation:
+lightningStrike .7s ease-out;
+
+}
+
+@keyframes lightningStrike{
+
+0%{
+height:0;
+opacity:0;
+}
+
+20%{
+height:700px;
+opacity:1;
+}
+
+100%{
+height:900px;
+opacity:0;
+}
+
+}
+
+/* =========================
+SMOKE
+========================= */
+
+.smoke{
+position:absolute;
+
+bottom:-200px;
+left:50%;
+
+transform:translateX(-50%);
+
+width:1200px;
+height:700px;
+
+background:
+radial-gradient(circle,
+rgba(255,0,255,.18),
+rgba(0,255,255,.08),
+transparent 70%);
+
+filter:blur(90px);
+
+opacity:0;
+
+z-index:1;
+}
+
+.smoke.show{
+opacity:1;
+
+animation:
+smokeMove 7s infinite alternate ease-in-out;
+}
+
+@keyframes smokeMove{
+
+from{
+transform:
+translateX(-50%)
+translateY(0px)
+scale(1);
+}
+
+to{
+transform:
+translateX(-50%)
+translateY(-30px)
+scale(1.08);
+}
+
+}
+
+/* =========================
+LOGO
+========================= */
+
+.logo-container{
+position:relative;
+z-index:10;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+.logo{
+display:flex;
+gap:15px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.house{
+display:flex;
+gap:15px;
+margin-top:20px;
+justify-content:center;
+align-items:center;
+flex-wrap:wrap;
+}
+
+/* =========================
+LETTERS
+========================= */
+
+.letter{
+position:relative;
+
+font-size:6rem;
+
+opacity:0;
+
+transform:
+translateY(-900px)
+rotate(-20deg)
+scale(.2);
+
+animation:drop 1.8s forwards;
+
+filter:
+drop-shadow(0 0 10px currentColor)
+drop-shadow(0 0 30px currentColor);
+
+text-shadow:
+4px 0 #000,
+-4px 0 #000,
+0 4px #000,
+0 -4px #000,
+4px 4px #000,
+-4px -4px #000,
+4px -4px #000,
+-4px 4px #000;
+
+-webkit-text-stroke:3px black;
+}
+
+.letter::before{
+content:attr(data-letter);
+
+position:absolute;
+
+left:6px;
+top:6px;
+
+z-index:-1;
+
+opacity:.35;
+
+color:white;
+}
+
+@keyframes drop{
+
+0%{
+opacity:0;
+
+transform:
+translateY(-900px)
+rotate(-20deg)
+scale(.2);
+}
+
+50%{
+opacity:1;
+
+transform:
+translateY(0)
+rotate(10deg)
+scale(1.2);
+}
+
+70%{
+transform:
+translateY(-30px)
+rotate(-5deg)
+scale(.95);
+}
+
+100%{
+opacity:1;
+
+transform:
+translateY(0)
+rotate(var(--rotate))
+scale(1);
+}
+
+}
+
+/* =========================
+LETTER COLORS
+========================= */
+
+.c{
+color:#ff4fa3;
+animation-delay:.2s;
+--rotate:-7deg;
+}
+
+.r{
+color:#ff5d5d;
+animation-delay:.5s;
+--rotate:6deg;
+}
+
+.a{
+color:#b16cff;
+animation-delay:.8s;
+--rotate:-5deg;
+}
+
+.z{
+color:#7d5cff;
+animation-delay:1.1s;
+--rotate:5deg;
+}
+
+.y{
+color:#00e5ff;
+animation-delay:1.4s;
+--rotate:-4deg;
+}
+
+.house .letter{
+font-size:5rem;
+color:#d7ff70;
+}
+
+/* =========================
+BALL 8 ULTRA REALISTA
+========================= */
+
+.ball{
+width:130px;
+height:130px;
+border-radius:50%;
+
+position:relative;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+opacity:0;
+
+transform:
+translateY(-1200px)
+rotate(0deg)
+scale(.2);
+
+overflow:hidden;
+
+z-index:20;
+
+/* NEGRO PROFUNDO */
+
+background:
+radial-gradient(
+circle at 30% 25%,
+#555 0%,
+#1c1c1c 25%,
+#080808 60%,
+#000 100%
+);
+
+box-shadow:
+inset -18px -18px 30px rgba(0,0,0,.9),
+inset 12px 12px 20px rgba(255,255,255,.08),
+0 0 20px rgba(255,255,255,.25),
+0 0 40px rgba(0,229,255,.4),
+0 0 80px rgba(255,0,255,.25);
+}
+
+/* CIRCULO BLANCO CENTRAL */
+
+.ball::before{
+content:'';
+
+position:absolute;
+
+width:52px;
+height:52px;
+
+background:
+radial-gradient(
+circle at 35% 35%,
+white,
+#f2f2f2 70%,
+#d9d9d9 100%
+);
+
+border-radius:50%;
+
+box-shadow:
+inset -3px -3px 8px rgba(0,0,0,.25),
+0 0 10px rgba(255,255,255,.5);
+}
+
+/* BRILLO SUPERIOR */
+
+.ball::after{
+content:'';
+
+position:absolute;
+
+top:18px;
+left:28px;
+
+width:38px;
+height:20px;
+
+border-radius:50%;
+
+background:
+rgba(255,255,255,.75);
+
+filter:blur(5px);
+
+transform:rotate(-20deg);
+}
+
+/* NUMERO 8 */
+
+.ball span{
+position:relative;
+z-index:3;
+
+font-size:2.1rem;
+font-weight:bold;
+font-family:Arial;
+
+color:black;
+
+text-shadow:
+0 1px 2px rgba(255,255,255,.5);
+}
+.ball.show{
+
+animation:
+ballFlight 3s forwards,
+ballSpin 10s linear infinite 3s;
+
+}
+
+@keyframes ballFlight{
+
+0%{
+opacity:0;
+
+transform:
+translateX(900px)
+translateY(-600px)
+rotate(0deg)
+scale(.2);
+}
+
+20%{
+opacity:1;
+
+transform:
+translateX(500px)
+translateY(-350px)
+rotate(720deg)
+scale(.5);
+}
+
+50%{
+transform:
+translateX(180px)
+translateY(-150px)
+rotate(1440deg)
+scale(.8);
+}
+
+75%{
+transform:
+translateX(0px)
+translateY(0px)
+rotate(2000deg)
+scale(1.25);
+}
+
+90%{
+transform:
+translateX(0px)
+translateY(-30px)
+rotate(2150deg)
+scale(.95);
+}
+
+100%{
+opacity:1;
+
+transform:
+translateX(0px)
+translateY(0px)
+rotate(2160deg)
+scale(1);
+}
+
+}
+@keyframes ballSpin{
+
+from{
+transform:rotate(0deg);
+}
+
+to{
+transform:rotate(360deg);
+}
+
+}
+/* =========================
+SUBTITLE
+========================= */
+
+.subtitle{
+margin-top:60px;
+
+text-align:center;
+
+font-size:1rem;
+
+line-height:2;
+
+opacity:0;
+
+transition:2s;
+
+text-shadow:
+0 0 10px #00e5ff,
+0 0 20px #ff00ff;
+}
+
+/* =========================
+SHAKE
+========================= */
+
+.shake{
+animation:shake .9s cubic-bezier(.17,.67,.33,1);
+}
+
+@keyframes shake{
+
+0%{transform:translate(0,0);}
+
+10%{transform:translate(-30px,20px);}
+
+20%{transform:translate(25px,-18px);}
+
+30%{transform:translate(-22px,15px);}
+
+40%{transform:translate(20px,-12px);}
+
+50%{transform:translate(-18px,10px);}
+
+60%{transform:translate(15px,-8px);}
+
+70%{transform:translate(-10px,6px);}
+
+80%{transform:translate(8px,-4px);}
+
+90%{transform:translate(-4px,2px);}
+
+100%{transform:translate(0,0);}
+
+}
+
+/* =========================
+SURVEY
+========================= */
+
+.survey{
+display:none;
+justify-content:center;
+padding:40px 20px 80px;
+position:relative;
+z-index:5;
+}
+
+.container{
+width:100%;
+max-width:600px;
+
+background:
+rgba(15,15,30,.94);
+
+border:2px solid #7d5cff;
+
+border-radius:25px;
+
+padding:25px;
+
+box-shadow:
+0 0 25px #7d5cff,
+0 0 60px rgba(125,92,255,.4);
+
+animation:
+appear 1s ease;
+}
+
+@keyframes appear{
+
+from{
+opacity:0;
+
+transform:
+translateY(30px)
+scale(.9);
+}
+
+to{
+opacity:1;
+
+transform:
+translateY(0)
+scale(1);
+}
+
+}
+
+.title{
+text-align:center;
+font-size:1.3rem;
+line-height:1.8;
+
+background:
+linear-gradient(
+90deg,
+#ff4fd8,
+#7d5cff,
+#00e5ff
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+margin-bottom:25px;
+}
+
+.progress{
+text-align:center;
+font-size:.7rem;
+margin-bottom:20px;
+opacity:.8;
+}
+
+.question{
+margin-top:25px;
+font-size:.8rem;
+line-height:1.8;
+text-align:center;
+}
+
+.slider{
+width:100%;
+margin-top:25px;
+accent-color:#7d5cff;
+cursor:pointer;
+}
+
+.percentage{
+text-align:center;
+font-size:2rem;
+margin-top:15px;
+color:#00e5ff;
+}
+
+.status{
+text-align:center;
+margin-top:10px;
+font-size:.8rem;
+}
+
+textarea{
+width:100%;
+height:120px;
+margin-top:20px;
+
+border:none;
+outline:none;
+
+padding:15px;
+
+border-radius:15px;
+
+background:#101020;
+
+color:white;
+
+font-size:.8rem;
+
+resize:none;
+
+border:2px solid #7d5cff;
+
+font-family:Arial;
+}
+
+.options{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:20px;
+}
+
+.option{
+padding:14px;
+
+border-radius:12px;
+
+background:#171730;
+
+text-align:center;
+
+cursor:pointer;
+
+border:2px solid transparent;
+
+transition:.3s;
+
+font-size:.7rem;
+line-height:1.6;
+}
+
+.option:hover{
+transform:scale(1.05);
+
+border-color:#00e5ff;
+
+box-shadow:
+0 0 15px #00e5ff;
+}
+
+.selected{
+background:#7d5cff;
+}
+
+button{
+width:100%;
+padding:16px;
+margin-top:30px;
+
+border:none;
+
+border-radius:15px;
+
+cursor:pointer;
+
+font-size:.8rem;
+
+font-family:'Press Start 2P',cursive;
+
+background:
+linear-gradient(
+90deg,
+#7d5cff,
+#00e5ff
+);
+
+color:white;
+
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.03);
+
+box-shadow:
+0 0 20px #00e5ff;
+}
+
+.slot{
+margin-top:25px;
+font-size:1rem;
+text-align:center;
+height:50px;
+overflow:hidden;
+}
+
+.slot-item{
+animation:slotSpin .15s infinite;
+}
+
+@keyframes slotSpin{
+
+0%{
+transform:translateY(-10px);
+opacity:.3;
+}
+
+100%{
+opacity:0;
+
+transform:
+translate(-50%,-50%)
+scale(35);
+}
+
+}
+
+.coupon{
+display:none;
+
+margin-top:25px;
+
+padding:25px;
+
+border-radius:20px;
+
+text-align:center;
+
+background:
+linear-gradient(
+135deg,
+#1e1e40,
+#2c2c70
+);
+
+border:3px dashed #00e5ff;
+
+box-shadow:
+0 0 20px #00e5ff,
+0 0 40px #7d5cff;
+
+animation:
+pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.02);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+.reward{
+font-size:1rem;
+line-height:1.8;
+color:#ffd700;
+margin:20px 0;
+}
+
+.code{
+margin-top:20px;
+padding:15px;
+
+background:black;
+
+border-radius:12px;
+
+color:#00ff99;
+
+font-size:.8rem;
+
+word-break:break-all;
+
+box-shadow:
+0 0 15px #00ff99;
+}
+
+.warning{
+margin-top:20px;
+padding:15px;
+
+background:#441111;
+
+border:2px solid red;
+
+border-radius:15px;
+
+text-align:center;
+
+font-size:.7rem;
+line-height:1.8;
+}
+
+/* =========================
+RESPONSIVE
+========================= */
+
+@media(max-width:700px){
+
+.letter{
+font-size:3.2rem;
+}
+
+.house .letter{
+font-size:2.5rem;
+}
+
+.ball{
+width:70px;
+height:70px;
+}
+
+.ball::before{
+width:28px;
+height:28px;
+}
+
+.ball span{
+font-size:1rem;
+}
+
+.subtitle{
+font-size:.55rem;
+padding:0 20px;
+}
+
+.options{
+grid-template-columns:1fr;
+}
+
+.title{
+font-size:1rem;
+}
+
+}
+/* =========================================================
+WARNING
+========================================================= */
+
+.warning{
+margin-top:20px;
+padding:15px;
+
+background:#441111;
+
+border:2px solid red;
+
+border-radius:15px;
+
+text-align:center;
+
+font-size:.7rem;
+line-height:1.8;
+}
+
+/* =========================================================
+CAMERA SHAKE
+========================================================= */
+
+.shake{
+animation:shake .45s linear;
+}
+
+@keyframes shake{
+
+0%{
+transform:translate(0px,0px);
+}
+
+20%{
+transform:translate(-15px,8px);
+}
+
+40%{
+transform:translate(12px,-7px);
+}
+
+60%{
+transform:translate(-10px,5px);
+}
+
+80%{
+transform:translate(8px,-4px);
+}
+
+100%{
+transform:translate(0px,0px);
+}
+
+}
+
+/* =========================================================
+SMOKE
+========================================================= */
+
+.smoke{
+position:absolute;
+
+bottom:-200px;
+left:50%;
+
+transform:translateX(-50%);
+
+width:1200px;
+height:700px;
+
+background:
+radial-gradient(circle,
+rgba(255,0,255,.18),
+rgba(0,255,255,.08),
+transparent 70%);
+
+filter:blur(90px);
+
+opacity:0;
+
+z-index:1;
+}
+
+.smoke.show{
+opacity:1;
+
+animation:
+smokeMove 7s infinite alternate ease-in-out;
+}
+
+@keyframes smokeMove{
+
+from{
+transform:
+translateX(-50%)
+translateY(0px)
+scale(1);
+}
+
+to{
+transform:
+translateX(-50%)
+translateY(-30px)
+scale(1.08);
+}
+
+}
+
+/* =========================================================
+LIGHTNING
+========================================================= */
+
+.lightning{
+position:absolute;
+
+left:50%;
+top:-300px;
+
+transform:translateX(-50%);
+
+width:10px;
+height:0px;
+
+background:
+linear-gradient(
+to bottom,
+white,
+#00e5ff,
+#ff00ff,
+transparent
+);
+
+box-shadow:
+0 0 20px white,
+0 0 40px #00e5ff,
+0 0 80px #ff00ff;
+
+opacity:0;
+
+z-index:70;
+}
+
+.lightning.active{
+
+animation:
+lightningStrike .7s ease-out;
+
+}
+
+@keyframes lightningStrike{
+
+0%{
+height:0;
+opacity:0;
+}
+
+20%{
+height:700px;
+opacity:1;
+}
+
+100%{
+height:900px;
+opacity:0;
+}
+
+}
+
+/* =========================================================
+RESPONSIVE
+========================================================= */
+
+@media(max-width:700px){
+
+.letter{
+font-size:3.2rem;
+}
+
+.house .letter{
+font-size:2.5rem;
+}
+
+.ball{
+width:70px;
+height:70px;
+}
+
+.ball::before{
+width:28px;
+height:28px;
+}
+
+.ball span{
+font-size:1rem;
+}
+
+.subtitle{
+font-size:.55rem;
+padding:0 20px;
+}
+
+.options{
+grid-template-columns:1fr;
+}
+
+.title{
+font-size:1rem;
+}
+
+}
+
+.h{
+color:#d7ff70;
+animation-delay:1.8s;
+--rotate:-6deg;
+}
+
+.u{
+color:#d7ff70;
+animation-delay:2.1s;
+--rotate:5deg;
+}
+
+.s{
+color:#d7ff70;
+animation-delay:2.4s;
+--rotate:-4deg;
+}
+
+.e{
+color:#d7ff70;
+animation-delay:2.7s;
+--rotate:4deg;
+}
+</style>
+</head>
+<body>
+
+<!-- AUDIO -->
+<audio id="boom" src="boom.mp3"></audio>
+<audio id="slotSound" src="slot.mp3"></audio>
+<audio id="winSound" src="win.mp3"></audio>
+<audio id="shipSound" src="ship.mp3"></audio>
+
+<!-- =========================================================
+INTRO CINEMATICO
+========================================================= -->
+
+<section class="intro" id="intro">
+
+    <!-- ESPACIO -->
+    <div class="space" id="space"></div>
+
+    <!-- METEOROS -->
+    <div class="meteors" id="meteors"></div>
+
+    <!-- ASTEROIDES -->
+    <div class="asteroids">
+
+        <div class="asteroid a1"></div>
+        <div class="asteroid a2"></div>
+        <div class="asteroid a3"></div>
+        <div class="asteroid a4"></div>
+
+    </div>
+
+    <!-- FLASH -->
+    <div class="flash" id="flash"></div>
+
+    <!-- IMPACTO -->
+    <div class="impact" id="impact"></div>
+
+    <!-- HUMO -->
+    <div class="smoke" id="smoke"></div>
+
+    <!-- FONDO -->
+    <div class="bgImage" id="bg"></div>
+
+    <!-- RAYO -->
+    <div class="lightning" id="lightning"></div>
+
+    <!-- LOGO -->
+    <div class="logo-container">
+
+        <!-- CRAZY -->
+        <div class="logo">
+
+            <div class="letter c" data-letter="C">C</div>
+            <div class="letter r" data-letter="R">R</div>
+            <div class="letter a" data-letter="A">A</div>
+            <div class="letter z" data-letter="Z">Z</div>
+            <div class="letter y" data-letter="Y">Y</div>
+
+        </div>
+
+     <div class="house">
+
+    <div class="letter h" data-letter="H">H</div>
+
+    <div class="ball" id="ball">
+        <span>8</span>
+    </div>
+
+    <div class="letter u" data-letter="U">U</div>
+
+    <div class="letter s" data-letter="S">S</div>
+
+    <div class="letter e" data-letter="E">E</div>
+
+</div>
+
+        <!-- SUBTITLE -->
+        <div class="subtitle" id="subtitle">
+
+            🎮 BIENVENIDO A CRAZY HOUSE 🎮
+
+            <br><br>
+
+            PREPÁRATE PARA UNA EXPERIENCIA ARCADE 🚀
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+ENCUESTA
+========================================================= -->
+
+<section class="survey" id="survey">
+
+    <div class="container">
+
+        <!-- TITULO -->
+        <div class="title">
+            🎮 ENCUESTA CRAZY HOUSE 🎮
+        </div>
+
+        <!-- PROGRESO -->
+        <div class="progress">
+            PREGUNTA 1/5
+        </div>
+
+        <!-- EMPLEADO -->
+        <div class="question">
+            ¿QUIÉN TE ATENDIÓ?
+        </div>
+
+        <div class="options" id="employee">
+
+            <div class="option">JOSE</div>
+            <div class="option">RUTH</div>
+            <div class="option">GRIS</div>
+            <div class="option">DIANA</div>
+            <div class="option">MARIELA</div>
+            <div class="option">DANNA</div>
+            <div class="option">DIEGO</div>
+
+        </div>
+
+        <!-- SLIDER -->
+        <div class="question">
+            ¿CÓMO FUE TU ATENCIÓN?
+        </div>
+
+        <input
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            class="slider"
+            id="slider"
+        >
+
+        <div class="percentage" id="percentage">
+            50%
+        </div>
+
+        <div class="status" id="status">
+            😐 REGULAR
+        </div>
+
+        <!-- MAL SERVICIO -->
+        <div id="badSection" style="display:none;">
+
+            <div class="question">
+                ¿QUÉ SUCEDIÓ?
+            </div>
+
+            <div class="options" id="problemOptions">
+
+                <div class="option">😡 MALA ATENCIÓN</div>
+                <div class="option">⌛ MUCHA ESPERA</div>
+                <div class="option">🙄 PERSONAL GROSERO</div>
+                <div class="option">🎮 JUEGOS APAGADOS</div>
+                <div class="option">🧹 FALTA DE LIMPIEZA</div>
+                <div class="option">❓ OTRO</div>
+
+            </div>
+
+        </div>
+
+        <!-- SUGERENCIA -->
+        <div class="question">
+            ¿CÓMO PODEMOS MEJORAR?
+        </div>
+
+        <textarea
+            id="suggestion"
+            placeholder="ESCRIBE AQUÍ TU OPINIÓN..."
+        ></textarea>
+
+        <!-- FAVORITO -->
+        <div class="question">
+            ¿QUÉ FUE LO QUE MÁS TE GUSTÓ?
+        </div>
+
+        <div class="options" id="favorites">
+
+            <div class="option">🎱 BILLAR</div>
+            <div class="option">🕹️ MAQUINITAS</div>
+            <div class="option">🧒 LABERINTO</div>
+            <div class="option">🚀 AMBIENTE</div>
+            <div class="option">🍿 SNACKS</div>
+            <div class="option">🎮 JUEGOS</div>
+
+        </div>
+
+        <!-- BOTON -->
+        <button onclick="finishSurvey()">
+            FINALIZAR ENCUESTA
+        </button>
+
+        <!-- SLOT -->
+        <div class="slot" id="slot" style="display:none;">
+
+            <div class="slot-item" id="slotItem">
+                🎰 GIRANDO...
+            </div>
+
+        </div>
+
+        <!-- CUPON -->
+        <div class="coupon" id="coupon">
+
+            <h2>🎉 WINNER 🎉</h2>
+
+            <div class="reward" id="rewardText"></div>
+
+            <div class="code" id="couponCode"></div>
+
+        </div>
+
+        <!-- WARNING -->
+        <div
+            class="warning"
+            id="warning"
+            style="display:none;"
+        >
+
+            ⚠️ ESTE DISPOSITIVO YA RECLAMÓ UN CUPÓN
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+SCRIPT
+========================================================= -->
+
+<script>
+/* =========================================================
+EMAILJS
+========================================================= */
+
+emailjs.init("DZ7Kcm8oCat7-Did7");
+
+/* =========================================================
+ELEMENTOS
+========================================================= */
+
+const space =
+document.getElementById("space");
+
+const meteors =
+document.getElementById("meteors");
+
+const flash =
+document.getElementById("flash");
+
+const impact =
+document.getElementById("impact");
+
+const smoke =
+document.getElementById("smoke");
+
+const bg =
+document.getElementById("bg");
+
+const lightning =
+document.getElementById("lightning");
+
+const subtitle =
+document.getElementById("subtitle");
+
+const ball =
+document.getElementById("ball");
+ball.addEventListener("animationend",(e)=>{
+
+if(e.animationName==="ballFlight"){
+
+document.getElementById("boom").play();
+
+lightning.classList.add("active");
+
+cinematicImpact();
+
+bg.classList.add("show");
+
+smoke.classList.add("show");
+
+subtitle.style.opacity="1";
+
+setTimeout(()=>{
+
+lightning.classList.remove("active");
+
+},100);
+
+}
+
+});
+
+/* =========================================================
+ESTRELLAS
+========================================================= */
+
+for(let i=0;i<260;i++){
+
+const star =
+document.createElement("div");
+
+star.classList.add("star");
+
+const size =
+Math.random()*3+1;
+
+star.style.width =
+size+"px";
+
+star.style.height =
+size+"px";
+
+star.style.left =
+Math.random()*100+"%";
+
+star.style.top =
+Math.random()*100+"%";
+
+star.style.animationDuration =
+(Math.random()*4+1)+"s";
+
+space.appendChild(star);
+
+}
+
+/* =========================================================
+METEOROS
+========================================================= */
+
+function createMeteor(){
+
+const meteor =
+document.createElement("div");
+
+meteor.classList.add("meteor");
+
+meteor.style.top =
+Math.random()*50+"%";
+
+meteor.style.left =
+(Math.random()*120)+"%";
+
+meteor.style.animation =
+`meteorFly ${Math.random()*2+2}s linear forwards`;
+
+meteors.appendChild(meteor);
+
+setTimeout(()=>{
+
+meteor.remove();
+
+},4000);
+
+}
+
+setInterval(createMeteor,1800);
+
+/* =========================================================
+IMPACTO CINEMATICO
+========================================================= */
+
+function cinematicImpact(){
+
+document.body.classList.add("shake");
+
+document.querySelector(".logo-container")
+.classList.add("shake");
+
+flash.classList.add("active");
+
+impact.classList.add("active");
+
+setTimeout(()=>{
+
+document.body.classList.remove("shake");
+
+document.querySelector(".logo-container")
+.classList.remove("shake");
+
+flash.classList.remove("active");
+
+impact.classList.remove("active");
+
+},900);
+
+}
+
+/* =========================================================
+SONIDOS
+========================================================= */
+setTimeout(()=>{
+
+document.getElementById("shipSound").play();
+
+ball.classList.add("show");
+
+},1700);
+/* =========================================================
+BOLA 8
+========================================================= */
+
+setTimeout(()=>{
+
+ball.classList.add("show");
+
+},1700);
+
+
+/* =========================================================
+MOSTRAR ENCUESTA
+========================================================= */
+
+setTimeout(()=>{
+
+document.getElementById("intro")
+.style.display="none";
+
+document.getElementById("survey")
+.style.display="flex";
+
+},8500);
+
+/* =========================================================
+SLIDER
+========================================================= */
+
+const slider =
+document.getElementById("slider");
+
+const percentage =
+document.getElementById("percentage");
+
+const statusText =
+document.getElementById("status");
+
+const badSection =
+document.getElementById("badSection");
+
+slider.addEventListener("input",()=>{
+
+const value = slider.value;
+
+percentage.innerHTML =
+value + "%";
+
+if(value<=30){
+
+statusText.innerHTML =
+"😡 MALO";
+
+statusText.style.color =
+"#ff4d4d";
+
+badSection.style.display =
+"block";
+
+}else if(value<=70){
+
+statusText.innerHTML =
+"😐 REGULAR";
+
+statusText.style.color =
+"#ffd700";
+
+badSection.style.display =
+"none";
+
+}else{
+
+statusText.innerHTML =
+"😁 EXCELENTE";
+
+statusText.style.color =
+"#00ff99";
+
+badSection.style.display =
+"none";
+
+}
+
+});
+
+/* =========================================================
+SELECT OPTIONS
+========================================================= */
+
+document.querySelectorAll(".option")
+.forEach(option=>{
+
+option.addEventListener("click",()=>{
+
+option.classList.toggle("selected");
+
+});
+
+});
+
+/* =========================================================
+RECOMPENSAS
+========================================================= */
+
+const rewards = [
+
+"🎱 20% DE DESCUENTO EN BILLAR",
+
+"🔥 2X1 EN BILLAR",
+
+"🍿 PALOMITAS GRATIS",
+
+"🥤 REFRESCO GRATIS"
+
+];
+
+/* =========================================================
+GENERAR CODIGO
+========================================================= */
+
+function generateCode(){
+
+return "CH-"+
+
+Math.random()
+.toString(36)
+.substring(2,8)
+.toUpperCase();
+
+}
+
+/* =========================================================
+FINALIZAR ENCUESTA
+========================================================= */
+
+function finishSurvey(){
+alert("Entré a finishSurvey");
+
+
+/* LIMITE */
+
+if(localStorage.getItem("crazyCoupon")){
+
+document.getElementById("warning")
+.style.display="block";
+
+return;
+
+}
+
+/* SLOT SOUND */
+
+document.getElementById("slotSound")
+.play().catch(()=>{});
+
+navigator.vibrate([100,50,100]);
+
+document.getElementById("slot")
+.style.display="block";
+
+/* DATOS */
+
+const score = slider.value;
+
+let employee=[];
+
+document.querySelectorAll(
+"#employee .selected"
+).forEach(item=>{
+
+employee.push(item.innerText);
+
+});
+
+let problems=[];
+
+document.querySelectorAll(
+"#problemOptions .selected"
+).forEach(item=>{
+
+problems.push(item.innerText);
+
+});
+
+let favorites=[];
+
+document.querySelectorAll(
+"#favorites .selected"
+).forEach(item=>{
+
+favorites.push(item.innerText);
+
+});
+
+const suggestion =
+document.getElementById("suggestion").value;
+
+/* SLOT MACHINE */
+
+let spin = 0;
+
+const slotItem =
+document.getElementById("slotItem");
+
+const interval = setInterval(()=>{
+
+slotItem.innerHTML =
+
+rewards[
+Math.floor(
+Math.random()*rewards.length
+)
+];
+
+spin++;
+
+if(spin>18){
+
+clearInterval(interval);
+
+const reward =
+
+rewards[
+Math.floor(
+Math.random()*rewards.length
+)
+];
+
+/* CUPON */
+
+const code =
+generateCode();
+
+localStorage.setItem(
+"crazyCoupon",
+code
+);
+
+document.getElementById("slot")
+.style.display="none";
+
+document.getElementById("coupon")
+.style.display="block";
+
+document.getElementById("rewardText")
+.innerHTML=reward;
+
+document.getElementById("couponCode")
+.innerHTML=code;
+
+/* WIN SOUND */
+
+document.getElementById("winSound")
+.play().catch(()=>{});
+
+navigator.vibrate([200,100,200]);
+
+/* EMAIL */
+
+/*emailjs.send(
+
+"service_apt3pnn",
+"template_6nfkms7",
+
+{
+
+employee:
+employee.join(", "),
+
+score:
+score + "%",
+
+problem:
+problems.join(", "),
+
+suggestion:
+suggestion,
+
+favorite:
+favorites.join(", "),
+
+reward:
+reward,
+
+coupon:
+code
+
+}
+
+)
+.then(function(){
+
+console.log("Correo enviado");
+
+})
+.catch(function(error){
+
+console.log("Error EmailJS:", error);
+
+});*/
+
+}
+
+},120);
+
+}
+</script>
+
+</body>
+</html>
